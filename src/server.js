@@ -13,7 +13,7 @@ import { proposalsAdminRoute } from './proposals.js';
 import { checkAuth } from './auth.js';
 import { consumeTicket, sessionCookie } from './sso.js';
 import { crmEnv, handleCrm, bridge } from './crm/route.js';
-import { publicMylarRoute, publicMylarQuoteRoute } from './public-mylar.js';
+import { publicMylarRoute, publicMylarQuoteRoute } from './public-mylar-retired.js';
 import { marketRoute, scheduleDaily } from './market/routes.js';
 
 const PORT = Number(process.env.PORT || 8080);

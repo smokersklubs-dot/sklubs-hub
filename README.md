@@ -1,5 +1,13 @@
 # sklubs-hub : Pilotage des prix SKLUBS (version VPS)
 
+## Retrait des anciens tarifs publics Mylar — 19 novembre 2026
+
+À la demande explicite du propriétaire, les anciens tarifs Mylar sont retirés du parcours public avant le remplacement par le moteur usine. `/api/public/mylar-grid` renvoie une liste vide avec `retired: true` ; `/api/public/mylar-quote` répond HTTP 410, code `MYLAR_LEGACY_RETIRED`, sans aucun montant. Les deux réponses portent `Cache-Control: no-store`. Le configurateur ne doit utiliser aucun ancien tarif comme repli.
+
+Le remplacement attend la validation des nouveaux tarifs dans le hub Cloudflare et leur raccordement exact au configurateur public `bags.sklubs.fr`. Le transport international et l’importation seront facturés séparément. Les nouveaux prix ne sont pas publiés par cette modification.
+
+Une archive privée des sources et des 15 documents du hub a été réalisée sur le VPS dans `/opt/sklubs-hub/backups/mylar-retirement-20261119`, puis copiée hors Git sur le PC. Les données historiques et les formules restent conservées en privé ; aucune suppression de document ou modification de calcul n’est faite. Les autres produits et leurs routes sont inchangés. Qualification : 53 tests réussis, dont le retrait sans lecture des anciennes données, les protections CORS et le maintien des routes hors Mylar.
+
 Phase A2 : page de pilotage (`public/index.html`) servie par un petit serveur Node,
 et magasin de documents `/api/doc/<nom>` stocké dans le schéma Postgres `hub`
 (table `hub.docs`, même base que le CRM SKLUBS OS).

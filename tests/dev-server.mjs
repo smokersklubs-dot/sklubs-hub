@@ -8,7 +8,7 @@ import { allowedName, validDoc, MAX_BODY } from '../src/docs.js';
 import { handleCrm, crmImages } from '../src/crm/route.js';
 import { refreshMarkets } from '../src/market/market-data.mjs';
 import { MARKET_SEED } from '../src/market/market-seed.js';
-import { publicMylarRoute, publicMylarQuoteRoute } from '../src/public-mylar.js';
+import { publicMylarRoute, publicMylarQuoteRoute } from '../src/public-mylar-retired.js';
 import { memoryProposalStore } from '../src/crm/price-proposals.mjs';
 import { proposalsAdminRoute } from '../src/proposals.js';
 const sendJsonX = (res, status, obj, extra = {}) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', ...extra }); res.end(JSON.stringify(obj)); };
